@@ -100,6 +100,8 @@ Then the market. Who pays, from which budget, how many such buyers, what they pa
 
 ## 9. Business model
 
+**First settle how customers pay today:** one-time purchase, yearly fee, usage, or a mix, and who says so. Look in founder interviews, customer accounts and contracts, not only the website. Market size, returns and price all rest on it, so mark it `critical` and never fill a gap with "a yearly fee per customer" because software companies usually have one.
+
 Price, contract shape, who does the delivery work, cost to serve, gross margin, sales cost and payback, cash needs. For AI companies: model and compute cost per unit, how much human work sits behind the service, and what happens when model prices fall. For the valuation: four or more comparable rounds with date, price and ARR at that time, monthly burn, planned use of funds, and terms. Indian rounds rarely publish a price: try startup news sites and MCA share filings, and otherwise mark it implied. Where nothing is disclosed, build a range from public prices and label it. Compare with listed or acquired companies whose delivery looks similar.
 
 ## 10. News and community

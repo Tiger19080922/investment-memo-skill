@@ -3,7 +3,7 @@ name: investment-memo
 description: Researches a startup in depth and writes a comprehensive, sourced venture investment memo with a clear recommendation. Covers the problem, solution, what customers do today and real competition, market size, why now, policy and industry landscape, founders and team, product and code, traction, moat, risks, early-stage valuation, how much to invest and returns, using LinkedIn, YouTube transcripts, GitHub code, news, filings and customer evidence, plus any deck or call notes. Use when the user asks for an investment memo, IC memo, deal memo or startup deep dive for investing, asks "should we invest in X" or "is X a good investment for our fund", or wants an existing memo deepened, checked or updated. Not for ranking many startups, public-stock tips, fund profiles or sector maps.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   repository: https://github.com/Tiger19080922/investment-memo-skill
 ---
 
@@ -100,6 +100,8 @@ If the evidence says pass, write a pass memo. A forced yes is worthless.
 ## 5. Write
 
 Read `references/memo-structure.md` and `references/writing-style.md`. Write `memo.md` for a partner who has seen none of your work. Do not paste from `research/`: put the notes aside and explain each section afresh, then check facts against them. Read `references/visuals.md` and make the problem and the solution as two pictures of the same object, as `visuals.md` describes.
+
+**If the user asked for one section only**, skip the workspace, ledger and scoring. Read the guide for that topic and `writing-style.md`, then write that section and nothing next to it: no moat verdict inside a "Why now", no diligence list at the end. Before saving, delete every mention of notes, files or missing data that speaks to you and not to the reader, cut to the size of the finding, and check that every factual statement is in the material you were given. Report gaps in chat.
 
 Never invent the user's experience, a call, or a quote. Where a personal observation would help, leave it out of the memo and tell the user in chat what kind would fit.
 

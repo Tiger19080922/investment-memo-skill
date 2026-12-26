@@ -1,7 +1,7 @@
 {
   "name": "investment-memo",
   "displayName": "Investment Memo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Claude skill that researches a startup and writes a sourced venture capital investment memo with a clear invest, pass or wait call.",
   "author": {
     "name": "Tiger19080922",

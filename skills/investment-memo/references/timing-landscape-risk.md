@@ -25,6 +25,8 @@ The question is: **what changed that makes this possible, or makes customers wan
 | **Timing is not the point** | Some businesses could have been built at any time and win on something else. Say so, and say what |
 | **Unclear** | State what you would need to see |
 
+**Size.** Only the first and third verdicts need room, because there the change carries the investment. For the others, four moves are enough: the verdict, the dates that prove it, what the company wins on instead, and what the slow uptake suggests. Deal with a weak claim in the company's deck in one sentence, not point by point.
+
 Never pick the first verdict because a memo is expected to have one. "The company says X, but X was already true in 2021" is a finding a partner will value. Growing markets, large funding rounds and rising interest are results of a change, or of fashion; they are not the change.
 
 ## Landscape
@@ -73,3 +75,5 @@ A useful risk tells the partner something they would not have thought of from th
 **Tests.** Put another startup's name in: if the risk still reads well, it is too general. Ask what you would do differently because of it: if nothing, it is not worth the space. Ask whether the founder would wince: a real risk usually does that.
 
 There is no quota. One risk that could kill the company, at full strength, and the few others that are real. If you found only two, write two. Never add execution, competition, hiring or the economy to fill a table.
+
+**When the company supplies its own list** of general risks, do not answer it item by item. Write the real risks. A heading from that list earns a place only if you know a specific fact that makes it dangerous here. "Regulation: the rules should be checked" is a task for the diligence list, not a risk.

@@ -15,6 +15,7 @@ Run everything with `python3 scripts/model.py valuation model/valuation.json mod
 
 ## Step 1. Clean the facts first
 
+- **Revenue type.** One-time sales, or sales that include bought-in hardware, are not ARR. Set `"metric": "revenue"` in the valuation file, count only what the company keeps after bought-in parts, and use comparables that sell the same way. Show the recurring version as a separate case with what would prove it.
 - **Revenue quality.** Real ARR is signed, live, recurring and paid. Take out pilots, one-off set-up fees, signed-not-live contracts, pass-through costs and monthly peaks times twelve. If only a headline exists, value the cleaned guess and show both.
 - **Gross margin.** A dollar at 25% margin is not a dollar at 80%. Buyers pay for gross profit in the end. Either choose comparables with the same margin or adjust the multiple down.
 - **Growth** over the last 6 and 12 months, and retention.

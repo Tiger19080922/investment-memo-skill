@@ -10,6 +10,7 @@ The memo is read by a partner who was not in the room. They have not seen the re
 |---|---|
 | A question to yourself: "Would a cheaper robot fix it?" | The finding, stated: "The robot is about a quarter of the cost, so cheaper robots leave most of the bill untouched." |
 | The hunt: "I found no independent measurement" | The fact with its owner: "The company reports set-up in under five minutes." If the gap matters to the decision, it becomes one item under diligence |
+| Pointing at your material: "the notes do not say", "nothing in the file shows", "we have no data on" | The reader has no notes. State what is known. If a gap could change the decision, write it as a fact about the company: "The company has not published a price." Otherwise leave it out and tell the user in chat |
 | Ruling out: "Labour shortage is not the problem" | Say what it is, where it belongs: "A shortage of workers has made this urgent" under why now |
 | Grading your evidence: "I use these for the shape of the cost" | Date and scope beside the number: "in a 2014 US car plant" |
 | Arguing with an earlier draft: "The comfortable argument is..." | The current view only. The reader never saw the old one |
@@ -32,6 +33,28 @@ The best partner memos reason step by step, so that the reader reaches the concl
 - **Let one detail stand for a trait.** One hard decision shows a founder better than a paragraph of praise.
 - **Admit the limits plainly:** where the company loses, how small the first market is.
 - **Make a dated prediction** that could embarrass you.
+
+## Add nothing to the facts
+
+Smooth prose invents small details: who arranged a call, how often something happens, why a customer left, what a deck said. A reader cannot tell them from evidence, and one that proves false costs the whole memo its credit. Before saving, go through each factual statement and find it in your sources.
+
+- Not there: delete it, or write it as your own judgement with the reason ("I expect", "this suggests").
+- A sum you did is fine if the reader can repeat it. Redo each one before saving, and name what a percentage is measured against: a claim of 150 where the proven figure is 100 is 50% too high, though only a third of the 150 is unproven.
+- Do not firm up a source: "signs up clinics in one visit" is not "usually" or "always", and one customer's result is not a pattern.
+- Quotation marks are only for words that someone wrote or said.
+
+## Length
+
+A section is as long as its finding is large. Before writing, put the finding in one sentence. If two paragraphs prove it, stop at two. These are ceilings for the smaller findings, not targets:
+
+| Finding | Usual size |
+|---|---|
+| Timing is not the point, or changed long ago | Under 250 words |
+| No outside force matters | One or two sentences |
+| No moat, only a head start | Two paragraphs |
+| A risk that is real but would not change the decision | Two or three sentences, or cut |
+
+Keep the first statement of a point and delete the second. Questions still open go under "What to check before signing", not at the end of each section. When only one section was asked for, give at most the one check that would change its conclusion, as a sentence. Put the rest in chat.
 
 ## The test for every paragraph
 

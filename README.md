@@ -173,6 +173,21 @@ These are instructions the model follows, not a technical lock. Check what it do
 - Transcripts made by machine often mishear names and numbers.
 - It is not financial, legal or investment advice.
 
+## Test results
+
+Five short writing tasks with invented companies, three runs each, with and without the skill, on 26 December 2026. Another Claude model or a text rule marked each finished section.
+
+| Task | With the skill | Without |
+|---|---|---|
+| Competition when the real rival is a habit | 94% | 72% |
+| No direct rival, and risks special to the company | 100% | 81% |
+| "Why now" when nothing has changed | 100% | 76% |
+| Moat when the pitch says "trust" | 100% | 100% |
+| Traction when sources disagree | 90% | 100% |
+| **All checks** | **96 of 99** | **85 of 99** |
+
+What this shows: the skill mostly helps a section read as finished, stay short and avoid generic risks. On the moat task there was no difference, and on the traction task plain Claude did slightly better. The sample is small, the marking is not perfect, and the tests cover single sections. They do not measure a full memo's research, or whether its call was right. The cases are in [`evals/`](evals), so you can run them yourself.
+
 ## Frequently asked questions
 
 ### What is an investment memo?

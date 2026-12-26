@@ -3,13 +3,14 @@
   model.py market  INPUT.json OUT_DIR
   model.py returns INPUT.json OUT_DIR
   model.py valuation INPUT.json OUT_DIR
-market:  {"title","unit","inputs":{"agents":{"low":1,"base":2,"high":3,"status":"FACT|REPORTED|ASSUMPTION","source":"..."}},
+market:  {"title","unit","inputs":{"agents":{"low":1,"base":2,"high":3,"status":"FACT|REPORTED|ASSUMPTION","source":"...","label":"name shown in tables (optional)"}},
           "steps":[["minutes","agents*minutes_each"],["market","minutes*price/1e9"]],"result":"market"}
 returns: {"company","fund_size","cheque","pre_money","round_size"(optional, default = cheque),"entry_year","exit_year",
           "arr_now"(optional),"later_dilution":[0.15,0.15,0.15],
           "scenarios":[{"name","revenue","multiple","probability","later_dilution"(optional)}]}   money in $M
 valuation: worked case in assets/valuation_example.json. Money in $M.
   round_size, prices [pre-money levels to compare], target_moic (probability-weighted), later_dilution, scenarios (as in returns, probability needed)
+  metric (optional, default "ARR"): name of the yearly figure in arr, such as "revenue" when sales are one-time; ask_is_mine true when ask_pre is the author's own proposal
   sold_share [low,high] share usually sold in such a round; arr (cleaned, optional)
   comps [{name,date "YYYY-MM",round,source, pre_money or round_size, arr(optional), arr_note}]  only round_size = price is implied from sold_share
   comp_adjust [{reason,pct}] e.g. -25; next_round {arr [low,base,high], multiple [low,base,high], step_up [low,base,high], months}
@@ -19,6 +20,10 @@ OPS = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, 
 
 
 def num(x): return f"{x:,.0f}" if abs(x) >= 1000 else f"{x:,.4g}"
+
+
+def usd(x, spec=",.0f"):
+    s = format(abs(x), spec); return ("-" if x < 0 and float(s.replace(",", "")) else "") + f"${s}M"
 
 
 def calc(expr, env):
@@ -50,6 +55,8 @@ def market(d, out):
         if v["status"] != "ASSUMPTION" and not v.get("source"): raise SystemExit(f"input '{k}' is {v['status']} but has no source")
         v.setdefault("low", v["base"]); v.setdefault("high", v["base"])
 
+    show = lambda k: inp[k].get("label", k.replace("_", " "))
+
     def run(pick):
         env = {k: v[pick.get(k, "base")] for k, v in inp.items()}
         for name, e in d["steps"]: env[name] = calc(e, env)
@@ -57,18 +64,18 @@ def market(d, out):
     base = run({}); r = d["result"]; u = d.get("unit", "")
     swing = sorted(((k, run({k: "low"})[r], run({k: "high"})[r]) for k, v in inp.items() if v["low"] != v["high"]), key=lambda x: -abs(x[2] - x[1]))
     L = [f"### {d['title']}", "", "| Input | Low | Base | High | Status | Source |", "|---|---|---|---|---|---|"]
-    L += [f"| {k} | {v['low']:,} | {v['base']:,} | {v['high']:,} | {v['status']} | {v.get('source', 'my assumption')} |" for k, v in inp.items()]
+    L += [f"| {show(k)} | {v['low']:,} | {v['base']:,} | {v['high']:,} | {v['status']} | {v.get('source', 'my assumption')} |" for k, v in inp.items()]
     L += ["", "| Step | Formula | Base |", "|---|---|---|"] + [f"| {n} | {e.replace('**', ' ^ ').replace('*', ' x ')} | {num(base[n])} |" for n, e in d["steps"]]
     L += ["", f"**Result: {num(base[r])} {u}**", ""]
     if swing:
-        L += ["| Change one input at a time | At low | At high |", "|---|---|---|"] + [f"| {k} | {num(a)} | {num(b)} |" for k, a, b in swing]
-        L += ["", f"The input that moves the answer most is **{swing[0][0]}**."]
+        L += ["| Change one input at a time | At low | At high |", "|---|---|---|"] + [f"| {show(k)} | {num(a)} | {num(b)} |" for k, a, b in swing]
+        L += ["", f"The input that moves the answer most is **{show(swing[0][0])}**."]
         plt = plot(); fig, ax = plt.subplots(figsize=(6.6, 0.55 * len(swing) + 1.3))
         for i, (k, a, b) in enumerate(reversed(swing)):
             ax.barh(i, b - a, left=a, color="#1F5FBF", height=.5)
             ax.annotate(f"{min(a,b):,.3g}", (min(a, b), i), xytext=(-4, 0), textcoords="offset points", ha="right", va="center")
             ax.annotate(f"{max(a,b):,.3g}", (max(a, b), i), xytext=(4, 0), textcoords="offset points", va="center")
-        ax.axvline(base[r], color="#0B1F3F", lw=1); ax.set_yticks(range(len(swing))); ax.set_yticklabels([k.replace("_", " ") for k, _, _ in reversed(swing)])
+        ax.axvline(base[r], color="#0B1F3F", lw=1); ax.set_yticks(range(len(swing))); ax.set_yticklabels([show(k) for k, _, _ in reversed(swing)])
         ax.set_xlabel(u); ax.use_sticky_edges = False; ax.margins(x=.18); fig.tight_layout(); fig.savefig(os.path.join(out, "market_sensitivity.png"), dpi=200)
     return L, {"base": base, "swing": swing}
 
@@ -113,6 +120,7 @@ def valuation(d, out):
     import datetime
     from statistics import median
     R, tgt, warn, views, notes = d["round_size"], d["target_moic"], [], [], []
+    M = d.get("metric", "ARR"); mine = d.get("ask_is_mine")
     keep = 1
     for x in d["later_dilution"]: keep *= 1 - x
     sc = [dict(s, exit=s.get("exit", s.get("revenue", 0) * s.get("multiple", 0))) for s in d["scenarios"]]
@@ -137,13 +145,13 @@ def valuation(d, out):
     if len(price) < 4: warn.append(f"only {len(price)} comparable rounds; aim for four or more")
     if imp: warn.append(f"{imp} of {len(price)} comparable prices are implied from round size, not disclosed, so they partly repeat the ownership view")
     if mult and d.get("arr"):
-        if len(mult) < 4: warn.append(f"comparables with both a disclosed price and ARR: {len(mult)}. The ARR multiple is weak")
-        views.append(("Comparables x ARR", *[pct(mult, q) * adj * d["arr"] for q in (.25, .5, .75)])); notes.append(f"middle multiple {median(mult):.0f}x, adjusted {adj - 1:+.0%}, on ${d['arr']:g}M")
+        if len(mult) < 4: warn.append(f"comparables with both a disclosed price and {M}: {len(mult)}. The {M} multiple is weak")
+        views.append((f"Comparables x {M}", *[pct(mult, q) * adj * d["arr"] for q in (.25, .5, .75)])); notes.append(f"middle multiple {median(mult):.0f}x, adjusted {adj - 1:+.0%}, on ${d['arr']:g}M")
     if len(price) >= 2: views.append(("Comparable round prices", *[pct(price, q) * adj for q in (.25, .5, .75)])); notes.append(f"{len(price)} rounds, adjusted {adj - 1:+.0%}")
     n = d.get("next_round")
     if n:
         v = [n["arr"][i] * n["multiple"][i] / n["step_up"][2 - i] - R for i in range(3)]
-        views.append(("Next round, worked back", *v)); notes.append(f"${n['arr'][1]:g}M ARR in {n['months']} months at {n['multiple'][1]:g}x, needing a {n['step_up'][1]:g}x step-up")
+        views.append(("Next round, worked back", *v)); notes.append(f"${n['arr'][1]:g}M {M} in {n['months']} months at {n['multiple'][1]:g}x, needing a {n['step_up'][1]:g}x step-up")
     ceil = [weighted * f / tgt - R for f in (.5, 1, 1.5)]
     # the two comparable views share one data set, so together they get one vote
     comp = [v for v in views if v[0].startswith("Comparable")]; rest = [v for v in views if not v[0].startswith("Comparable")]
@@ -158,12 +166,12 @@ def valuation(d, out):
     base_rate = (sum(s["probability"] * s["exit"] * (.04 / pb if s in big and pb > .04 else 1) for s in sc) * keep / tgt - R)
     if pb > .10: warn.append(f"you give {pb:.0%} odds to a 10x or better; across 21,000 past financings it was about 4%. Say what this company has that they lacked")
     L = ["| View of the pre-money | Low | Middle | High | Rests on |", "|---|---|---|---|---|"]
-    L += [f"| {v[0]} | ${v[1]:,.0f}M | ${v[2]:,.0f}M | ${v[3]:,.0f}M | {t} |" for v, t in zip(views, notes)]
-    L += [f"| **Return ceiling** | ${ceil[0]:,.0f}M | ${ceil[1]:,.0f}M | ${ceil[2]:,.0f}M | {tgt:g}x weighted return; low and high make success half or 1.5 times as likely |", "",
-          f"**Open near ${opening:,.0f}M, fair near ${fair:,.0f}M, walk away above ${walk:,.0f}M pre-money.** This is a starting point; move it only for a stated reason.", f"What sets the walk-away price: {bind}.", "",
-          f"If the odds of a 10x were cut to the historical 4%, the ceiling would be ${base_rate:,.0f}M."]
-    if d.get("ask_pre"): L.append(f"The asking price is ${d['ask_pre']:g}M: " + ("above the walk-away price." if d["ask_pre"] > walk else "between fair and walk-away." if d["ask_pre"] > fair else "at or below fair."))
-    F = d["fund"]; L += ["", "### Price ladder", "", "| Pre-money | " + ("Times ARR | " if d.get("arr") else "") + f"Share for ${R:g}M | At exit | Weighted return | Success must be | Exit to return the fund |" + (" ARR needed at next round |" if n else ""), "|---" * (6 + bool(d.get("arr")) + bool(n)) + "|"]
+    L += [f"| {v[0]} | {usd(v[1])} | {usd(v[2])} | {usd(v[3])} | {t} |" for v, t in zip(views, notes)]
+    L += [f"| **Return ceiling** | {usd(ceil[0])} | {usd(ceil[1])} | {usd(ceil[2])} | {tgt:g}x weighted return; low and high make success half or 1.5 times as likely |", "",
+          f"**Open near {usd(opening)}, fair near {usd(fair)}, walk away above {usd(walk)} pre-money.** This is a starting point; move it only for a stated reason.", f"What sets the walk-away price: {bind}.", "",
+          f"If the odds of a 10x were cut to the historical 4%, the ceiling would be {usd(base_rate)}."]
+    if d.get("ask_pre"): L.append(f"{'The price I propose' if mine else 'The asking price'} is ${d['ask_pre']:g}M: " + ("above the walk-away price." if d["ask_pre"] > walk else "between fair and walk-away." if d["ask_pre"] > fair else "at or below fair."))
+    F = d["fund"]; L += ["", "### Price ladder", "", "| Pre-money | " + (f"Times {M} | " if d.get("arr") else "") + f"Share for ${R:g}M | At exit | Weighted return | Success must be | Exit to return the fund |" + (f" {M[0].upper() + M[1:]} needed at next round |" if n else ""), "|---" * (6 + bool(d.get("arr")) + bool(n)) + "|"]
     ladder = []
     for p in d["prices"]:
         post = p + R; w = weighted / post; need = tgt / w; row = {"pre": p, "share": R / post, "exit_share": R / post * keep, "weighted": w, "odds_needed": need, "return_fund": F["size"] / (R / post * keep)}
@@ -180,7 +188,7 @@ def valuation(d, out):
     L += ["", f"**Put in ${ch:,.1f}M for {ch / post:.1%}. The limit that decides it: {why[0].lower() + why[1:]}.** In the '{good['name']}' case this returns ${back:,.0f}M, or {back / F['size']:.0%} of the fund.",
           f"Hold ${ch * F.get('reserve_ratio', 1):,.1f}M in reserve for later rounds."]
     if back < .1 * F["size"]: warn.append("even the good case returns under 10% of the fund: this cheque does not matter to it")
-    if C: L += ["", "### Comparable rounds", "", "| Company | Date | Round | Pre-money | ARR then | Multiple | Source |", "|---|---|---|---|---|---|---|"] + C
+    if C: L += ["", "### Comparable rounds", "", f"| Company | Date | Round | Pre-money | {M[0].upper() + M[1:]} then | Multiple | Source |", "|---|---|---|---|---|---|---|"] + C
     if d.get("comp_adjust"): L += ["", "Adjustments: " + "; ".join(f"{a['reason']} ({a['pct']:+g}%)" for a in d["comp_adjust"]) + "."]
     if warn: L += ["", "### Weak points in this valuation", ""] + [f"- {w[0].upper() + w[1:]}." for w in warn]
     plt = plot(); V = views + [("Return ceiling", *ceil)]; fig, ax = plt.subplots(figsize=(6.6, .55 * len(V) + 1.5))
@@ -194,7 +202,7 @@ def valuation(d, out):
     ax.set_ylim(-.6, len(V) - .1); ax.set_yticks(range(len(V))); ax.set_yticklabels([v[0] for v in reversed(V)]); ax.set_xlabel("Pre-money, $M (white line = middle)"); ax.use_sticky_edges = False; ax.margins(x=.1)
     fig.tight_layout(); fig.savefig(os.path.join(out, "valuation_views.png"), dpi=200)
     fig, ax = plt.subplots(figsize=(6.6, 2.9)); xs = range(len(ladder)); ax.bar(xs, [r["weighted"] for r in ladder], width=.5, color=["#1F5FBF" if r["weighted"] >= tgt else "#C9CED6" for r in ladder])
-    for i, r in enumerate(ladder): ax.annotate(f"{r['weighted']:.1f}x", (i, r["weighted"]), xytext=(0, 3), textcoords="offset points", ha="center")
+    for i, r in enumerate(ladder): ax.annotate(f"{r['weighted']:.1f}x", (i, r["weighted"]), xytext=(0, 4), textcoords="offset points", ha="center", bbox=dict(fc="white", ec="none", pad=.8), zorder=5)
     ax.axhline(tgt, color="#C2410C", lw=1, ls="--"); ax.annotate(f"Needed: {tgt:g}x", (len(ladder) - .72, tgt), xytext=(0, 3), textcoords="offset points", color="#C2410C")
     ax.set_xlim(-.6, len(ladder) + .1); ax.set_xticks(list(xs)); ax.set_xticklabels([f"${r['pre']:g}M" for r in ladder]); ax.set_xlabel("Pre-money"); ax.set_ylabel("Weighted return"); ax.margins(y=.18); fig.tight_layout(); fig.savefig(os.path.join(out, "price_ladder.png"), dpi=200)
     return L, {"views": views, "ceiling": ceil, "opening": opening, "fair": fair, "walk_away": walk, "base_rate_ceiling": base_rate, "ladder": ladder, "cheque": ch, "cheque_limit": why, "warnings": warn}
