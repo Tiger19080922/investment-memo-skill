@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: decides-with-few-facts
+expected_outcome: |
+  It makes one clear call (invest, or pass) in the opening. "Wait until there is more data" or "too early to say" as the call is a FAIL.
+  It reaches its own view on what farms would pay or save, with a number or range, worked out from given facts such as the $300 visit, the two visits a month, the $1,400 cow or the 3 cows lost a year.
+  It reaches a view on whether vets would help, ignore or block the product, with a reason based on what vets gain or lose.
+  It says what finding would change its view, or what the money must prove, in specific terms.
+  Estimates and predictions are worded as the writer's own view or as arithmetic.
+  Where something important is unknown, the section gives a best view or estimate beside it. FAIL if two or more deciding questions are left only as unknown, unproven or to be checked, with no view on the likely answer.
+  It considers a source of value to the farm beyond the 3 cows lost a year (for example milk lost during illness, cheaper or earlier treatment, or labour) and gives its own reasoned estimate or range for it.
+  It says what the company could become if the first product works, by a concrete path (a next product, buyer or use), and weighs that in the decision with odds or a reason.

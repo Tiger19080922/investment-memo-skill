@@ -2,7 +2,7 @@
 
 > Free, open-source Claude skill that researches a startup and writes a sourced venture capital investment memo with a valuation and a clear invest, pass or wait call.
 
-Install in Claude Code with `/plugin marketplace add Tiger19080922/investment-memo-skill`, then `/plugin install investment-memo@investment-memo-skill`. Licence: MIT. Version 1.1.0, 26 December 2026. For venture capital investors, angels, scouts and students. It has been used in Claude Code only. Not investment advice.
+Install in Claude Code with `/plugin marketplace add Tiger19080922/investment-memo-skill`, then `/plugin install investment-memo@investment-memo-skill`. Licence: MIT. Version 1.2.0, 26 December 2026. For venture capital investors, angels, scouts and students. It has been used in Claude Code only. Not investment advice.
 
 ## Documentation
 
@@ -18,4 +18,5 @@ Install in Claude Code with `/plugin marketplace add Tiger19080922/investment-me
 - [Timing, landscape and risks](https://raw.githubusercontent.com/Tiger19080922/investment-memo-skill/main/skills/investment-memo/references/timing-landscape-risk.md)
 - [Founders and team](https://raw.githubusercontent.com/Tiger19080922/investment-memo-skill/main/skills/investment-memo/references/team.md)
 - [Evidence rules](https://raw.githubusercontent.com/Tiger19080922/investment-memo-skill/main/skills/investment-memo/references/evidence-rules.md)
+- [Deciding with little evidence](https://raw.githubusercontent.com/Tiger19080922/investment-memo-skill/main/skills/investment-memo/references/reasoning-with-little.md)
 - [Memo structure](https://raw.githubusercontent.com/Tiger19080922/investment-memo-skill/main/skills/investment-memo/references/memo-structure.md)

@@ -10,7 +10,7 @@ The memo is read by a partner who was not in the room. They have not seen the re
 |---|---|
 | A question to yourself: "Would a cheaper robot fix it?" | The finding, stated: "The robot is about a quarter of the cost, so cheaper robots leave most of the bill untouched." |
 | The hunt: "I found no independent measurement" | The fact with its owner: "The company reports set-up in under five minutes." If the gap matters to the decision, it becomes one item under diligence |
-| Pointing at your material: "the notes do not say", "nothing in the file shows", "we have no data on" | The reader has no notes. State what is known. If a gap could change the decision, write it as a fact about the company: "The company has not published a price." Otherwise leave it out and tell the user in chat |
+| Pointing at your material: "the notes do not say", "nothing in the file shows", "we have no data on" | The reader has no notes. State what is known. If a gap could change the decision, write it as a fact about the company: "The company has not published a price." Put your best estimate beside it. If nothing depends on it, leave it out and tell the user in chat |
 | Ruling out: "Labour shortage is not the problem" | Say what it is, where it belongs: "A shortage of workers has made this urgent" under why now |
 | Grading your evidence: "I use these for the shape of the cost" | Date and scope beside the number: "in a 2014 US car plant" |
 | Arguing with an earlier draft: "The comfortable argument is..." | The current view only. The reader never saw the old one |
@@ -34,11 +34,14 @@ The best partner memos reason step by step, so that the reader reaches the concl
 - **Admit the limits plainly:** where the company loses, how small the first market is.
 - **Make a dated prediction** that could embarrass you.
 
-## Add nothing to the facts
+## Invent no facts, and do reason
+
+This rule is about events, numbers and motives presented as known. It is not a reason to stay silent: where facts run out, reason from them to a view (`reasoning-with-little.md`). A memo that only repeats its sources is as weak as one that makes things up.
 
 Smooth prose invents small details: who arranged a call, how often something happens, why a customer left, what a deck said. A reader cannot tell them from evidence, and one that proves false costs the whole memo its credit. Before saving, go through each factual statement and find it in your sources.
 
-- Not there: delete it, or write it as your own judgement with the reason ("I expect", "this suggests").
+- Not there, and the decision depends on it: work out your best view and write it as yours, with the reason ("I expect 20 to 40 a year, because...").
+- Not there, and nothing depends on it: delete it.
 - A sum you did is fine if the reader can repeat it. Redo each one before saving, and name what a percentage is measured against: a claim of 150 where the proven figure is 100 is 50% too high, though only a third of the 150 is unproven.
 - Do not firm up a source: "signs up clinics in one visit" is not "usually" or "always", and one customer's result is not a pattern.
 - Quotation marks are only for words that someone wrote or said.

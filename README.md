@@ -175,18 +175,19 @@ These are instructions the model follows, not a technical lock. Check what it do
 
 ## Test results
 
-Five short writing tasks with invented companies, three runs each, with and without the skill, on 26 December 2026. Another Claude model or a text rule marked each finished section.
+Six short writing tasks with invented companies, three runs each, with and without the skill, on 26 December 2026. Another Claude model or a text rule marked each finished section.
 
 | Task | With the skill | Without |
 |---|---|---|
-| Competition when the real rival is a habit | 94% | 72% |
-| No direct rival, and risks special to the company | 100% | 81% |
-| "Why now" when nothing has changed | 100% | 76% |
-| Moat when the pitch says "trust" | 100% | 100% |
-| Traction when sources disagree | 90% | 100% |
-| **All checks** | **96 of 99** | **85 of 99** |
+| Recommendation for a company with one prototype and no revenue | 19 of 24 | 12 of 24 |
+| Competition when the real rival is a habit | 17 of 18 | 13 of 18 |
+| No direct rival, and risks special to the company | 19 of 21 | 17 of 21 |
+| "Why now" when nothing has changed | 21 of 21 | 14 of 21 |
+| Traction when sources disagree | 21 of 21 | 18 of 21 |
+| Moat when the pitch says "trust" | 18 of 18 | 18 of 18 |
+| **All checks** | **115 of 123** | **92 of 123** |
 
-What this shows: the skill mostly helps a section read as finished, stay short and avoid generic risks. On the moat task there was no difference, and on the traction task plain Claude did slightly better. The sample is small, the marking is not perfect, and the tests cover single sections. They do not measure a full memo's research, or whether its call was right. The cases are in [`evals/`](evals), so you can run them yourself.
+What this shows: the skill mostly helps a section read as finished, stay short, avoid generic risks and reach a view when there are few facts. On the moat task there was no difference. The early-stage task is the weakest: two of its three memos did not put a number on value that nobody has measured. Results move by a few checks from run to run, the marking is not perfect, and the tests cover single sections. They do not measure a full memo's research, or whether its call was right. The cases are in [`evals/`](evals), so you can run them yourself.
 
 ## Frequently asked questions
 

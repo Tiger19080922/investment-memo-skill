@@ -1,6 +1,6 @@
 # Scoring
 
-Score as a hostile partner, 1 to 5 each. Quote the sentence that earned or lost the point. Aim for 4 or more on every line; below 3 on any of 1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 15 or 16 means not ready. Do not raise a score because effort was made.
+Score as a hostile partner, 1 to 5 each. Quote the sentence that earned or lost the point. Aim for 4 or more on every line; below 3 on any of 1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 15, 16 or 17 means not ready. Do not raise a score because effort was made.
 
 | # | Dimension | 5 looks like | 1 looks like |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Score as a hostile partner, 1 to 5 each. Quote the sentence that earned or lost 
 | 14 | Pictures | Problem and solution are clear with the text covered | Boxes and arrows, or decoration |
 | 15 | Timing and landscape | A dated change joined to this business, or a plain "not yet" or "not about timing"; only forces that move a named line | "AI is booming", a policy list |
 | 16 | Nothing forced | Thin sections are short and say why; verdicts differ where evidence differs | Every section equally long and equally positive |
+| 17 | Reasoning where facts run out | Each deciding belief reaches a view: fact, reason, view, consequence, and what would change it | "Not yet known", or a guess with no reason, or a guess stated as fact |
 
 Then pass or fail:
 - Cover the company's name: does it still read as only this company?

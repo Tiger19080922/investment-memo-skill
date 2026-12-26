@@ -8,10 +8,10 @@
 | REPORTED | Press or a third party says it, without showing proof |
 | COMPANY | Only the company, its founders or its investors say it, wherever it was printed. A news story quoting the CEO is COMPANY |
 | CALL | Someone told the user directly. Give role and date, not the name unless the user agrees |
-| INFERENCE | Your reasoning from stated facts. Say which facts |
+| INFERENCE | Your reasoning from stated facts. Say which facts and why they lead there. At an early stage most deciding claims are this, and that is proper (`reasoning-with-little.md`) |
 | ASSUMPTION | An input you chose. Give a range |
 | CONTRADICTED | Sources disagree. Show both |
-| NOT FOUND | Searched and missing. List where |
+| NOT FOUND | Searched and missing. List where. If the decision depends on it, add an INFERENCE beside it |
 
 A LinkedIn profile is written by its owner. It is FACT for "the profile says X", and good enough for ordinary dates and titles. Achievements on it are COMPANY-grade.
 

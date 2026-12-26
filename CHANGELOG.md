@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-12-26)
+
+- New guide, `reasoning-with-little.md`, for companies with few facts. The memo names the beliefs the deal rests on, reasons to a view on each, estimates value nobody has measured, and gives odds on what the company could become.
+- The rule against invented details no longer discourages inference. A guess may never be stated as something that happened, and a deciding question may not be left at "not known".
+- Scoring has a new line for reasoning where facts run out.
+- A sixth test case covers a company with one prototype and no revenue. The README has new results.
+
 ## 1.1.0 (2026-12-26)
 
 **Writing**
