@@ -1,0 +1,29 @@
+{
+  "name": "investment-memo-skill",
+  "owner": {
+    "name": "Tiger19080922",
+    "url": "https://github.com/Tiger19080922"
+  },
+  "description": "Claude skill that researches a startup and writes a sourced venture capital investment memo with a clear invest, pass or wait call.",
+  "plugins": [
+    {
+      "name": "investment-memo",
+      "displayName": "Investment Memo",
+      "source": "./",
+      "description": "Claude skill that researches a startup and writes a sourced venture capital investment memo with a clear invest, pass or wait call.",
+      "category": "finance",
+      "tags": [
+        "investment-memo",
+        "venture-capital",
+        "vc",
+        "due-diligence",
+        "startup-research",
+        "deal-memo",
+        "ic-memo",
+        "valuation",
+        "agent-skill",
+        "claude-skill"
+      ]
+    }
+  ]
+}

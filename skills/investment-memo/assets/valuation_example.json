@@ -1,0 +1,12 @@
+{"company": "Example company (invented: every name and number here is made up to show the format)",
+ "round_size": 6, "ask_pre": 30, "arr": 2, "prices": [20, 30, 40, 55], "target_moic": 4,
+ "sold_share": [0.15, 0.25], "later_dilution": [0.15, 0.15, 0.15],
+ "scenarios": [{"name": "Lost", "exit": 0, "probability": 0.6}, {"name": "Small sale", "revenue": 30, "multiple": 2, "probability": 0.27},
+               {"name": "Base", "revenue": 300, "multiple": 6, "probability": 0.1}, {"name": "Breakout", "revenue": 1200, "multiple": 6, "probability": 0.03}],
+ "comps": [{"name": "Comparable A", "date": "2026-08", "round": "Series A", "round_size": 9, "source": "invented"},
+           {"name": "Comparable B", "date": "2026-05", "round": "Series A", "round_size": 7, "source": "invented"},
+           {"name": "Comparable C", "date": "2026-02", "round": "Series A", "pre_money": 32, "arr": 2.5, "source": "invented"},
+           {"name": "Comparable D", "date": "2025-11", "round": "Seed", "round_size": 4, "source": "invented"}],
+ "comp_adjust": [{"reason": "margin half of the comparables", "pct": -25}],
+ "next_round": {"arr": [4, 7, 10], "multiple": [10, 14, 18], "step_up": [2, 2.5, 3], "months": 18},
+ "fund": {"size": 200, "target_ownership": 0.12, "max_share": 0.05, "reserve_ratio": 1.0}}

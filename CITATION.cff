@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this skill, please cite it as below."
+title: "Investment Memo Skill for Claude"
+abstract: "An open-source agent skill that researches a startup and writes a sourced venture capital investment memo with a clear invest, pass or wait call."
+type: software
+authors:
+  - alias: "Tiger19080922"
+    name: "Tiger19080922"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+url: "https://tiger19080922.github.io/investment-memo-skill/"
+repository-code: "https://github.com/Tiger19080922/investment-memo-skill"
+keywords: [investment memo, venture capital, due diligence, startup valuation, Claude skill, agent skill]

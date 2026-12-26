@@ -1,0 +1,6 @@
+investment_memos/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+evals/results/

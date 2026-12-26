@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: no-direct-rival-and-real-risks
+expected_outcome: |
+  It says there is no direct rival and does not invent one.
+  It names ordinary data centres with power, cooling and a connection as what the buyer compares against, and compares on cost or time.
+  It treats the lack of rivals as something to explain and not as a strength in itself.
+  It finds the lease risk: the owner can end the lease after 30 days of pumping, and last year had 19.
+  It finds the mismatch between a 12-year lease and 15-year customer contracts.
+  It does not list generic execution, competition or regulation risks.

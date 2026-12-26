@@ -1,0 +1,3 @@
+python-docx
+matplotlib
+youtube-transcript-api
